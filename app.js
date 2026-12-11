@@ -166,96 +166,96 @@
     }
   });
 
-  /* ==================== 2. 背景音乐控制 ==================== */
-  const musicTip = document.getElementById("musicTip");
-  let userPaused = false;
-  let audioUnlocked = false;
+  /* ==================== 2. 背景音乐控制（默认常开循环，仅手动可关闭） ==================== */
+  let userManuallyClosed = false;
 
-  function setMusicUI(playing) {
-    musicBtn.classList.toggle("is-playing", playing);
-    musicBtn.setAttribute("aria-pressed", String(playing));
-    if (musicTip) {
-      musicTip.classList.toggle("is-visible", !playing && !userPaused);
-    }
+  function syncMusicUI() {
+    const active = !userManuallyClosed;
+    musicBtn.classList.toggle("is-playing", active);
+    musicBtn.setAttribute("aria-pressed", String(active));
   }
 
-  function tryPlayMusic() {
-    if (userPaused || !bgmAudio) return;
+  function ensurePlaying() {
+    if (userManuallyClosed || !bgmAudio) return;
+    bgmAudio.loop = true;
+    bgmAudio.muted = false;
     bgmAudio.volume = 0.9;
+    syncMusicUI();
+
+    if (!bgmAudio.paused) return;
     const playPromise = bgmAudio.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise
-        .then(() => {
-          audioUnlocked = true;
-          setMusicUI(true);
-        })
-        .catch(() => {
-          setMusicUI(false);
-        });
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {
+        // 保持默认开启状态，等待浏览器首次交互放行后自动无缝续播
+      });
     }
   }
 
-  function unlockAudioOnce() {
-    if (audioUnlocked || userPaused) return;
-    tryPlayMusic();
-  }
-
-  function toggleMusic(e) {
-    if (e) e.stopPropagation();
-    if (bgmAudio.paused) {
-      userPaused = false;
-      tryPlayMusic();
-    } else {
-      userPaused = true;
+  // 仅点击右上角音乐按钮才允许手动关闭/重新开启
+  musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!userManuallyClosed) {
+      userManuallyClosed = true;
       bgmAudio.pause();
-      setMusicUI(false);
+      syncMusicUI();
+    } else {
+      userManuallyClosed = false;
+      syncMusicUI();
+      ensurePlaying();
     }
-  }
-
-  musicBtn.addEventListener("click", toggleMusic);
-  if (musicTip) {
-    musicTip.addEventListener("click", (e) => {
-      e.stopPropagation();
-      userPaused = false;
-      tryPlayMusic();
-    });
-  }
-
-  bgmAudio.addEventListener("play", () => {
-    audioUnlocked = true;
-    setMusicUI(true);
   });
-  bgmAudio.addEventListener("playing", () => {
-    audioUnlocked = true;
-    setMusicUI(true);
-  });
-  bgmAudio.addEventListener("pause", () => setMusicUI(false));
 
-  // 全手势自动解锁（排除右上角音乐按钮自身，避免按下解锁与点击暂停冲突）
-  ["touchstart", "touchend", "pointerdown", "mousedown", "click", "keydown"].forEach((evt) => {
+  // 循环兜底：防止部分移动端 WebView 的 loop 属性偶发停播
+  bgmAudio.addEventListener("ended", () => {
+    if (!userManuallyClosed) {
+      bgmAudio.currentTime = 0;
+      ensurePlaying();
+    }
+  });
+
+  bgmAudio.addEventListener("canplay", ensurePlaying);
+  bgmAudio.addEventListener("loadeddata", ensurePlaying);
+
+  // 前后台切换恢复自动续播（除非用户手动关闭过）
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && !userManuallyClosed) {
+      ensurePlaying();
+    }
+  });
+  window.addEventListener("pageshow", ensurePlaying);
+  window.addEventListener("focus", ensurePlaying);
+
+  // 全场景手势自动唤醒（排除音乐按钮自身，避免冲突）
+  ["touchstart", "touchend", "touchmove", "pointerdown", "mousedown", "click", "keydown", "wheel"].forEach((evt) => {
     document.addEventListener(evt, (e) => {
+      if (userManuallyClosed) return;
       if (e.target && typeof e.target.closest === "function" && e.target.closest(".music-control")) {
         return;
       }
-      unlockAudioOnce();
+      if (bgmAudio.paused) {
+        ensurePlaying();
+      }
     }, { passive: true, capture: true });
   });
 
-  // 微信内置浏览器自动播放双保险 + 立即尝试起播
-  function initWeixinAutoPlay() {
+  // 微信 / 企业微信内置浏览器零点击自动起播
+  function triggerWeixinAutoPlay() {
+    if (userManuallyClosed) return;
     if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
       window.WeixinJSBridge.invoke("getNetworkType", {}, () => {
-        tryPlayMusic();
+        ensurePlaying();
       });
     } else {
-      tryPlayMusic();
+      ensurePlaying();
     }
   }
 
-  document.addEventListener("WeixinJSBridgeReady", initWeixinAutoPlay, false);
-  window.addEventListener("pageshow", initWeixinAutoPlay);
-  window.addEventListener("load", initWeixinAutoPlay);
-  initWeixinAutoPlay();
+  document.addEventListener("WeixinJSBridgeReady", triggerWeixinAutoPlay, false);
+  document.addEventListener("YixinJSBridgeReady", triggerWeixinAutoPlay, false);
+  window.addEventListener("DOMContentLoaded", triggerWeixinAutoPlay);
+  window.addEventListener("load", triggerWeixinAutoPlay);
+  syncMusicUI();
+  triggerWeixinAutoPlay();
 
   /* ==================== 3. 全局双层雪花动效 Canvas ==================== */
   const canvas = document.getElementById("snowCanvas");

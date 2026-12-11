@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>妙峰山民族学校·首都师范大学附属育新学校 城乡“手拉手”艺术交流活动邀请函</title>
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=20261211" />
 </head>
 <body>
   <div class="app-shell">
@@ -12,15 +12,14 @@
       <!-- 全局双层雪花动效 Canvas -->
       <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 
-      <!-- 右上角音乐控制按钮 -->
+      <!-- 右上角音乐控制按钮（默认开启循环播放状态） -->
       <div class="music-control">
-        <button type="button" id="musicTip" class="music-tip" aria-label="点击开启背景音乐">点击开启音乐</button>
         <button
           type="button"
           id="musicBtn"
-          class="music-btn"
-          aria-label="播放或暂停背景音乐"
-          aria-pressed="false"
+          class="music-btn is-playing"
+          aria-label="背景音乐开关"
+          aria-pressed="true"
           title="王菲《世界赠予我的》副歌"
         >
           <span class="music-ring"></span>
@@ -271,8 +270,8 @@
 
       <div class="page-counter" id="pageCounter" aria-live="polite">1/4</div>
 
-      <!-- 背景音乐 -->
-      <audio id="bgmAudio" src="assets/bgm.mp3?v=faye4" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
+      <!-- 背景音乐（默认自动循环播放） -->
+      <audio id="bgmAudio" src="assets/bgm.mp3?v=20261211" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
     </main>
 
     <!-- 桌面端侧边操作提示（仅宽屏显示） -->
@@ -281,6 +280,6 @@
     </aside>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=20261211"></script>
 </body>
 </html>
