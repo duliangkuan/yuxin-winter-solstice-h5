@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>妙峰山民族学校·首都师范大学附属育新学校 城乡“手拉手”艺术交流活动邀请函</title>
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
 
       <!-- 右上角音乐控制按钮 -->
       <div class="music-control">
-        <span id="musicTip" class="music-tip" aria-hidden="true">轻触开启音乐</span>
+        <button type="button" id="musicTip" class="music-tip" aria-label="点击开启背景音乐">点击开启音乐</button>
         <button
           type="button"
           id="musicBtn"
@@ -272,7 +272,7 @@
       <div class="page-counter" id="pageCounter" aria-live="polite">1/4</div>
 
       <!-- 背景音乐 -->
-      <audio id="bgmAudio" src="assets/bgm.mp3?v=faye" loop preload="auto" playsinline></audio>
+      <audio id="bgmAudio" src="assets/bgm.mp3?v=faye" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
     </main>
 
     <!-- 桌面端侧边操作提示（仅宽屏显示） -->
@@ -281,6 +281,6 @@
     </aside>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -94,13 +94,14 @@ body {
   font-size: 11px;
   letter-spacing: 0.06em;
   color: #f9e9bc;
-  background: rgba(11, 31, 58, 0.62);
-  border: 1px solid rgba(255, 240, 200, 0.35);
+  background: rgba(11, 31, 58, 0.72);
+  border: 1px solid rgba(255, 240, 200, 0.45);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   white-space: nowrap;
+  cursor: pointer;
   pointer-events: none;
   opacity: 0;
   transform: translateX(6px);
@@ -110,6 +111,7 @@ body {
 .music-tip.is-visible {
   opacity: 1;
   transform: translateX(0);
+  pointer-events: auto;
 }
 
 .music-btn {
