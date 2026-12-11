@@ -167,16 +167,21 @@
   });
 
   /* ==================== 2. 背景音乐控制 ==================== */
+  const musicTip = document.getElementById("musicTip");
   let userPaused = false;
   let audioUnlocked = false;
 
   function setMusicUI(playing) {
     musicBtn.classList.toggle("is-playing", playing);
     musicBtn.setAttribute("aria-pressed", String(playing));
+    if (musicTip) {
+      musicTip.classList.toggle("is-visible", !playing && !userPaused);
+    }
   }
 
   function tryPlayMusic() {
     if (userPaused || !bgmAudio) return;
+    bgmAudio.volume = 0.9;
     const playPromise = bgmAudio.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
@@ -207,17 +212,33 @@
     }
   });
 
-  bgmAudio.addEventListener("play", () => setMusicUI(true));
+  bgmAudio.addEventListener("play", () => {
+    audioUnlocked = true;
+    setMusicUI(true);
+  });
   bgmAudio.addEventListener("pause", () => setMusicUI(false));
 
-  // 微信内置浏览器自动播放兼容
-  document.addEventListener("WeixinJSBridgeReady", () => {
-    tryPlayMusic();
+  // 全手势自动解锁（兼容 iOS Safari / 微信 / Android 浏览器）
+  ["touchstart", "touchend", "pointerdown", "click"].forEach((evt) => {
+    window.addEventListener(evt, () => {
+      unlockAudioOnce();
+    }, { passive: true });
   });
 
-  window.addEventListener("load", () => {
-    tryPlayMusic();
-  });
+  // 微信内置浏览器自动播放双保险
+  function initWeixinAutoPlay() {
+    if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+      window.WeixinJSBridge.invoke("getNetworkType", {}, () => {
+        tryPlayMusic();
+      });
+    } else {
+      tryPlayMusic();
+    }
+  }
+
+  document.addEventListener("WeixinJSBridgeReady", initWeixinAutoPlay, false);
+  window.addEventListener("DOMContentLoaded", initWeixinAutoPlay);
+  window.addEventListener("load", initWeixinAutoPlay);
 
   /* ==================== 3. 全局双层雪花动效 Canvas ==================== */
   const canvas = document.getElementById("snowCanvas");

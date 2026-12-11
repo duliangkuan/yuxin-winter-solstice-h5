@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>妙峰山民族学校·首都师范大学附属育新学校 城乡“手拉手”艺术交流活动邀请函</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="app-shell">
@@ -13,22 +13,25 @@
       <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
 
       <!-- 右上角音乐控制按钮 -->
-      <button
-        type="button"
-        id="musicBtn"
-        class="music-btn"
-        aria-label="播放或暂停背景音乐"
-        aria-pressed="false"
-        title="世界赠予我的（副歌）"
-      >
-        <span class="music-ring"></span>
-        <svg class="music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9 18V6.2L19 4V15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
-          <circle cx="16.5" cy="15.8" r="2.5" stroke="currentColor" stroke-width="1.8" />
-        </svg>
-        <span class="music-slash" aria-hidden="true"></span>
-      </button>
+      <div class="music-control">
+        <span id="musicTip" class="music-tip" aria-hidden="true">轻触开启音乐</span>
+        <button
+          type="button"
+          id="musicBtn"
+          class="music-btn"
+          aria-label="播放或暂停背景音乐"
+          aria-pressed="false"
+          title="王菲《世界赠予我的》副歌"
+        >
+          <span class="music-ring"></span>
+          <svg class="music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 18V6.2L19 4V15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="16.5" cy="15.8" r="2.5" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <span class="music-slash" aria-hidden="true"></span>
+        </button>
+      </div>
 
       <!-- 右侧页码指示器 -->
       <nav class="page-dots" aria-label="页面导航">
@@ -278,6 +281,6 @@
     </aside>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
