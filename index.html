@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>妙峰山民族学校·首都师范大学附属育新学校 城乡“手拉手”艺术交流活动邀请函</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <main class="h5-stage" id="h5Stage" aria-label="电子邀请函">
+      <!-- 全局双层雪花动效 Canvas -->
+      <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- 右上角音乐控制按钮 -->
+      <button
+        type="button"
+        id="musicBtn"
+        class="music-btn"
+        aria-label="播放或暂停背景音乐"
+        aria-pressed="false"
+        title="世界赠予我的（副歌）"
+      >
+        <span class="music-ring"></span>
+        <svg class="music-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 18V6.2L19 4V15.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8" />
+          <circle cx="16.5" cy="15.8" r="2.5" stroke="currentColor" stroke-width="1.8" />
+        </svg>
+        <span class="music-slash" aria-hidden="true"></span>
+      </button>
+
+      <!-- 右侧页码指示器 -->
+      <nav class="page-dots" aria-label="页面导航">
+        <button type="button" class="dot is-active" data-page="0" aria-label="第1页：封面"></button>
+        <button type="button" class="dot" data-page="1" aria-label="第2页：诚挚邀请"></button>
+        <button type="button" class="dot" data-page="2" aria-label="第3页：活动内容"></button>
+        <button type="button" class="dot" data-page="3" aria-label="第4页：冬至寄语"></button>
+      </nav>
+
+      <!-- 四页纵向翻页轨道 -->
+      <div class="pages-track" id="pagesTrack">
+        <!-- ==================== 第 1 页：封面 ==================== -->
+        <section class="page page-1 is-active" data-index="0">
+          <div class="page-bg page-bg-main" aria-hidden="true"></div>
+          <div class="page-content">
+            <header class="school-brand anim-item" style="--delay: 0.05s">
+              <svg class="school-logo" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+                <!-- 顶峰 1 -->
+                <polygon points="32,2 38,9 32,16 26,9" fill="#f7e342" />
+                <!-- 第二层 2 -->
+                <polygon points="25,10 31,17 25,24 19,17" fill="#a8da48" />
+                <polygon points="39,10 45,17 39,24 33,17" fill="#d0e545" />
+                <!-- 第三层 3 -->
+                <polygon points="18,18 24,25 18,32 12,25" fill="#3eb97d" />
+                <polygon points="32,18 38,25 32,32 26,25" fill="#62c769" />
+                <polygon points="46,18 52,25 46,32 40,25" fill="#46ba92" />
+                <!-- 第四层 4 -->
+                <polygon points="11,26 17,33 11,40 5,33" fill="#4ea7e3" />
+                <polygon points="25,26 31,33 25,40 19,33" fill="#2f82c4" />
+                <polygon points="39,26 45,33 39,40 33,33" fill="#2769ab" />
+                <polygon points="53,26 59,33 53,40 47,33" fill="#439eda" />
+              </svg>
+              <div class="school-name">
+                <span class="school-zh">妙峰山民族学校</span>
+                <span class="school-en">MIAOFENGSHAN MINZU SCHOOL</span>
+              </div>
+            </header>
+
+            <div class="p1-hero">
+              <p class="p1-kicker anim-item" style="--delay: 0.16s">登峰·向阳</p>
+              <h1 class="gold-title p1-title anim-item" data-text="至日登峰·一阳来复" style="--delay: 0.28s">
+                至日登峰·一阳来复
+              </h1>
+              <div class="p1-subtitle anim-item" style="--delay: 0.42s">
+                <p>2026·妙峰山民族学校·首都师范大学附属育新学校</p>
+                <p>城乡“手拉手”艺术交流活动</p>
+              </div>
+            </div>
+
+            <div class="p1-schedule">
+              <p class="p1-time-range anim-item" style="--delay: 0.56s">09:30 — 19:40</p>
+              <div class="p1-slots anim-item" style="--delay: 0.68s">
+                <div class="p1-slot-row">
+                  <span class="slot-time">09:30—16:30</span>
+                  <span class="slot-sep" aria-hidden="true">|</span>
+                  <span class="slot-place">琉璃渠村</span>
+                </div>
+                <div class="p1-slot-row">
+                  <span class="slot-time">16:30—19:40</span>
+                  <span class="slot-sep" aria-hidden="true">|</span>
+                  <span class="slot-place">妙峰山民族学校</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 第 2 页：诚挚邀请 ==================== -->
+        <section class="page page-2" data-index="1">
+          <div class="page-bg page-bg-main" aria-hidden="true"></div>
+          <div class="page-content">
+            <header class="school-brand anim-item" style="--delay: 0.05s">
+              <svg class="school-logo" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+                <polygon points="32,2 38,9 32,16 26,9" fill="#f7e342" />
+                <polygon points="25,10 31,17 25,24 19,17" fill="#a8da48" />
+                <polygon points="39,10 45,17 39,24 33,17" fill="#d0e545" />
+                <polygon points="18,18 24,25 18,32 12,25" fill="#3eb97d" />
+                <polygon points="32,18 38,25 32,32 26,25" fill="#62c769" />
+                <polygon points="46,18 52,25 46,32 40,25" fill="#46ba92" />
+                <polygon points="11,26 17,33 11,40 5,33" fill="#4ea7e3" />
+                <polygon points="25,26 31,33 25,40 19,33" fill="#2f82c4" />
+                <polygon points="39,26 45,33 39,40 33,33" fill="#2769ab" />
+                <polygon points="53,26 59,33 53,40 47,33" fill="#439eda" />
+              </svg>
+              <div class="school-name">
+                <span class="school-zh">妙峰山民族学校</span>
+                <span class="school-en">MIAOFENGSHAN MINZU SCHOOL</span>
+              </div>
+            </header>
+
+            <div class="p2-hero">
+              <p class="section-eyebrow anim-item" style="--delay: 0.16s">
+                <span class="eyebrow-line"></span>
+                <span>诚挚邀请</span>
+                <span class="eyebrow-line"></span>
+              </p>
+              <h2 class="gold-title p2-title anim-item" data-text="致每一位同行的人" style="--delay: 0.28s">
+                致每一位同行的人
+              </h2>
+            </div>
+
+            <div class="p2-quote anim-item" style="--delay: 0.46s">
+              <p>日南至，一阳生。谨备一日之课，诚邀同行。</p>
+              <p>路从极处转，光自最寒生。</p>
+            </div>
+
+            <footer class="p2-sign anim-item" style="--delay: 0.62s">
+              妙峰山民族学校 谨邀
+            </footer>
+          </div>
+        </section>
+
+        <!-- ==================== 第 3 页：活动内容 ==================== -->
+        <section class="page page-3" data-index="2">
+          <div class="page-bg page-bg-schedule" aria-hidden="true"></div>
+          <div class="page-content">
+            <header class="school-brand anim-item" style="--delay: 0.05s">
+              <svg class="school-logo" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+                <polygon points="32,2 38,9 32,16 26,9" fill="#f7e342" />
+                <polygon points="25,10 31,17 25,24 19,17" fill="#a8da48" />
+                <polygon points="39,10 45,17 39,24 33,17" fill="#d0e545" />
+                <polygon points="18,18 24,25 18,32 12,25" fill="#3eb97d" />
+                <polygon points="32,18 38,25 32,32 26,25" fill="#62c769" />
+                <polygon points="46,18 52,25 46,32 40,25" fill="#46ba92" />
+                <polygon points="11,26 17,33 11,40 5,33" fill="#4ea7e3" />
+                <polygon points="25,26 31,33 25,40 19,33" fill="#2f82c4" />
+                <polygon points="39,26 45,33 39,40 33,33" fill="#2769ab" />
+                <polygon points="53,26 59,33 53,40 47,33" fill="#439eda" />
+              </svg>
+              <div class="school-name">
+                <span class="school-zh">妙峰山民族学校</span>
+                <span class="school-en">MIAOFENGSHAN MINZU SCHOOL</span>
+              </div>
+            </header>
+
+            <div class="p3-header anim-item" style="--delay: 0.16s">
+              <span class="p3-line"></span>
+              <h2 class="gold-title p3-title" data-text="活动内容">活动内容</h2>
+              <span class="p3-line"></span>
+            </div>
+
+            <ol class="agenda-list">
+              <li class="agenda-item anim-item" style="--delay: 0.28s">
+                <div class="agenda-head">
+                  <span class="agenda-name">古村承礼</span>
+                  <span class="agenda-time">09:30—12:00</span>
+                </div>
+                <p class="agenda-sub">琉璃渠古村寻脉</p>
+                <p class="agenda-desc">走进琉璃渠古村，从一捧坩子土认识一门手艺。</p>
+              </li>
+
+              <li class="agenda-item anim-item" style="--delay: 0.40s">
+                <div class="agenda-head">
+                  <span class="agenda-name">午休</span>
+                  <span class="agenda-time">12:00—13:00</span>
+                </div>
+                <p class="agenda-desc">稍作休息，保持体力，蓄力待发。</p>
+              </li>
+
+              <li class="agenda-item anim-item" style="--delay: 0.52s">
+                <div class="agenda-head">
+                  <span class="agenda-name">艺术课堂</span>
+                  <span class="agenda-time">13:00—16:30</span>
+                </div>
+                <p class="agenda-sub">传统民俗文化艺术课堂</p>
+                <p class="agenda-desc">把节令与民俗亲手做一遍。</p>
+              </li>
+
+              <li class="agenda-item anim-item" style="--delay: 0.64s">
+                <div class="agenda-head">
+                  <span class="agenda-name">成果汇展</span>
+                  <span class="agenda-time">16:30—19:40</span>
+                </div>
+                <p class="agenda-sub">妙峰山民族学校童心书屋</p>
+                <p class="agenda-desc">余暖归航，把一日收获，以声传情，带回温暖归处。</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- ==================== 第 4 页：冬至大如年 ==================== -->
+        <section class="page page-4" data-index="3">
+          <div class="page-bg page-bg-main" aria-hidden="true"></div>
+          <div class="page-content">
+            <header class="school-brand anim-item" style="--delay: 0.05s">
+              <svg class="school-logo" viewBox="0 0 64 42" fill="none" aria-hidden="true">
+                <polygon points="32,2 38,9 32,16 26,9" fill="#f7e342" />
+                <polygon points="25,10 31,17 25,24 19,17" fill="#a8da48" />
+                <polygon points="39,10 45,17 39,24 33,17" fill="#d0e545" />
+                <polygon points="18,18 24,25 18,32 12,25" fill="#3eb97d" />
+                <polygon points="32,18 38,25 32,32 26,25" fill="#62c769" />
+                <polygon points="46,18 52,25 46,32 40,25" fill="#46ba92" />
+                <polygon points="11,26 17,33 11,40 5,33" fill="#4ea7e3" />
+                <polygon points="25,26 31,33 25,40 19,33" fill="#2f82c4" />
+                <polygon points="39,26 45,33 39,40 33,33" fill="#2769ab" />
+                <polygon points="53,26 59,33 53,40 47,33" fill="#439eda" />
+              </svg>
+              <div class="school-name">
+                <span class="school-zh">妙峰山民族学校</span>
+                <span class="school-en">MIAOFENGSHAN MINZU SCHOOL</span>
+              </div>
+            </header>
+
+            <div class="p4-hero">
+              <p class="section-eyebrow anim-item" style="--delay: 0.16s">
+                <span class="eyebrow-line"></span>
+                <span>冬至大如年</span>
+                <span class="eyebrow-line"></span>
+              </p>
+              <h2 class="gold-title p4-title anim-item" data-text="冬至大如年" style="--delay: 0.28s">
+                冬至大如年
+              </h2>
+              <h2 class="gold-title p4-title p4-title-2 anim-item" data-text="人共此团圆" style="--delay: 0.38s">
+                人共此团圆
+              </h2>
+            </div>
+
+            <div class="p4-poem anim-item" style="--delay: 0.52s">
+              <p>一条古道，读懂一个村；</p>
+              <p>一片琉璃瓦，窑火淬炼 700 年；</p>
+              <p>夜幕下，余暖归航以歌传情，</p>
+              <p>歌传情，一阳来复</p>
+              <p>——愿你在最长的夜里，</p>
+              <p>看见最亮的光。</p>
+              <p class="p4-closing">谨候同行。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 底部滑动提示与页码 -->
+      <button type="button" id="swipeHint" class="swipe-hint" aria-label="下一页">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 15L12 9L18 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="page-counter" id="pageCounter" aria-live="polite">1/4</div>
+
+      <!-- 背景音乐 -->
+      <audio id="bgmAudio" src="assets/bgm.mp3?v=faye" loop preload="auto" playsinline></audio>
+    </main>
+
+    <!-- 桌面端侧边操作提示（仅宽屏显示） -->
+    <aside class="desktop-tip" aria-hidden="true">
+      <span>滚轮 / 方向键 / 拖拽上下翻页</span>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

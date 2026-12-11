@@ -1,0 +1,649 @@
+:root {
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --gold-light: #fff3c8;
+  --gold-mid: #e8c470;
+  --gold-deep: #bf8a30;
+  --cream: #f7f1e3;
+  --brown-ink: #5a3818;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-serif);
+  background: radial-gradient(circle at 50% 25%, #16375f 0%, #09182d 62%, #050d1a 100%);
+  color: var(--cream);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ==================== 9:16 主舞台 ==================== */
+.h5-stage {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #0d2a4d;
+  user-select: none;
+  touch-action: none;
+  container-type: inline-size;
+}
+
+@media (min-width: 560px) {
+  .app-shell {
+    height: 100dvh;
+    padding: 12px 16px;
+  }
+
+  .h5-stage {
+    height: min(86dvh, 820px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    max-width: 462px;
+    border-radius: 18px;
+    box-shadow:
+      0 26px 70px rgba(0, 0, 0, 0.58),
+      0 0 0 1px rgba(246, 217, 146, 0.22);
+  }
+}
+
+/* ==================== 雪花 Canvas ==================== */
+.snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* ==================== 音乐旋转按钮 ==================== */
+.music-btn {
+  position: absolute;
+  top: 2.8%;
+  right: 4.2%;
+  z-index: 40;
+  width: clamp(34px, 9.2cqw, 40px);
+  height: clamp(34px, 9.2cqw, 40px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 200, 0.55);
+  background: rgba(11, 31, 58, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f9e9bc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.music-btn:hover {
+  border-color: rgba(255, 242, 205, 0.85);
+  background: rgba(18, 46, 82, 0.65);
+}
+
+.music-btn .music-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 224, 158, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.is-playing .music-ring {
+  animation: musicPulse 2.2s ease-out infinite;
+}
+
+.music-icon {
+  width: 52%;
+  height: 52%;
+  display: block;
+}
+
+.music-btn.is-playing .music-icon {
+  animation: spinSlow 6s linear infinite;
+}
+
+.music-slash {
+  position: absolute;
+  width: 66%;
+  height: 1.8px;
+  background: #f9e9bc;
+  border-radius: 2px;
+  transform: rotate(-45deg);
+  transition: opacity 0.25s ease;
+}
+
+.music-btn.is-playing .music-slash {
+  opacity: 0;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes musicPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+/* ==================== 右侧页码点 ==================== */
+.page-dots {
+  position: absolute;
+  right: 3.2%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.page-dots .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 245, 220, 0.36);
+  cursor: pointer;
+  transition: height 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.page-dots .dot.is-active {
+  height: 20px;
+  background: #f5d88c;
+  box-shadow: 0 0 8px rgba(245, 216, 140, 0.65);
+}
+
+/* ==================== 翻页轨道 ==================== */
+.pages-track {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pages-track.is-dragging {
+  transition: none;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+  transition: transform 1.2s ease-out;
+}
+
+.page.is-active .page-bg {
+  transform: scale(1);
+}
+
+.page-bg-main {
+  background-image: url("assets/bg-main.jpg");
+}
+
+.page-bg-schedule {
+  background-image: url("assets/bg-schedule.jpg");
+}
+
+.page-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 左上角校徽 ==================== */
+.school-brand {
+  position: absolute;
+  top: 3.6%;
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+}
+
+.school-logo {
+  width: 11.8cqw;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+
+.school-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.school-zh {
+  font-size: 4.35cqw;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #ead6a6;
+  text-shadow: 0 1px 4px rgba(5, 18, 36, 0.45);
+}
+
+.school-en {
+  margin-top: 0.5cqw;
+  font-family: var(--font-sans);
+  font-size: 1.85cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(226, 212, 178, 0.88);
+}
+
+/* ==================== 鎏金大字特效 ==================== */
+.gold-title {
+  position: relative;
+  font-family: var(--font-serif);
+  font-weight: 900;
+  background: linear-gradient(
+    180deg,
+    #fff7d6 0%,
+    #f6de94 26%,
+    #ddb052 54%,
+    #f3d586 78%,
+    #c99438 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.35px rgba(255, 245, 208, 0.45);
+  filter:
+    drop-shadow(0 2px 0 rgba(94, 62, 18, 0.55))
+    drop-shadow(0 5px 12px rgba(5, 16, 36, 0.48));
+}
+
+/* 通用横线小标题 */
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3cqw;
+  font-size: 4.8cqw;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #f0dfb6;
+  text-shadow: 0 1px 6px rgba(6, 20, 42, 0.45);
+}
+
+.eyebrow-line {
+  width: 9.5cqw;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(240, 223, 182, 0.15), rgba(240, 223, 182, 0.85), rgba(240, 223, 182, 0.15));
+}
+
+/* ==================== 第 1 页专属排版 ==================== */
+.p1-hero {
+  position: absolute;
+  top: 13.6%;
+  left: 4%;
+  right: 4%;
+  text-align: center;
+}
+
+.p1-kicker {
+  font-size: 4.9cqw;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #eedbb0;
+  text-shadow: 0 1px 6px rgba(5, 18, 38, 0.45);
+}
+
+.p1-title {
+  margin-top: 1.8cqw;
+  font-size: 9.6cqw;
+  letter-spacing: 0.04em;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+.p1-subtitle {
+  margin-top: 2.6cqw;
+  font-size: 3.35cqw;
+  font-weight: 500;
+  line-height: 1.68;
+  letter-spacing: 0.03em;
+  color: rgba(246, 241, 229, 0.96);
+  text-shadow: 0 1px 6px rgba(5, 20, 42, 0.52);
+}
+
+.p1-schedule {
+  position: absolute;
+  top: 63.2%;
+  left: 6%;
+  right: 6%;
+  text-align: center;
+}
+
+.p1-time-range {
+  font-size: 6.4cqw;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #f8e5b0;
+  text-shadow: 0 2px 10px rgba(154, 68, 22, 0.45);
+}
+
+.p1-slots {
+  margin-top: 2.6cqw;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+  font-size: 3.85cqw;
+  font-weight: 500;
+  color: rgba(255, 249, 236, 0.98);
+  text-shadow: 0 1px 10px rgba(132, 52, 14, 0.58);
+}
+
+.p1-slot-row {
+  display: grid;
+  grid-template-columns: 26.5cqw 3.4cqw auto;
+  align-items: center;
+  text-align: left;
+}
+
+.slot-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-align: right;
+}
+
+.slot-sep {
+  text-align: center;
+  color: rgba(255, 242, 214, 0.62);
+}
+
+.slot-place {
+  letter-spacing: 0.05em;
+}
+
+/* ==================== 第 2 页专属排版 ==================== */
+.p2-hero {
+  position: absolute;
+  top: 14.2%;
+  left: 4%;
+  right: 4%;
+  text-align: center;
+}
+
+.p2-title {
+  margin-top: 2.6cqw;
+  font-size: 9.7cqw;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.p2-quote {
+  position: absolute;
+  top: 57.6%;
+  left: 6%;
+  right: 6%;
+  text-align: center;
+  font-size: 3.7cqw;
+  font-weight: 500;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  color: rgba(255, 249, 236, 0.96);
+  text-shadow: 0 1px 10px rgba(168, 72, 24, 0.45);
+}
+
+.p2-sign {
+  position: absolute;
+  bottom: 7.4%;
+  left: 6%;
+  right: 6%;
+  text-align: center;
+  font-size: 3.6cqw;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #6b4e23;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.55);
+}
+
+/* ==================== 第 3 页专属排版 ==================== */
+.p3-header {
+  position: absolute;
+  top: 11.4%;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5cqw;
+}
+
+.p3-line {
+  width: 11cqw;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(235, 208, 146, 0.1), rgba(235, 208, 146, 0.9), rgba(235, 208, 146, 0.1));
+}
+
+.p3-title {
+  font-size: 6.7cqw;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.agenda-list {
+  position: absolute;
+  top: 20.4%;
+  left: 13.5%;
+  right: 10%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5cqw;
+}
+
+.agenda-item {
+  text-align: left;
+}
+
+.agenda-head {
+  display: flex;
+  align-items: baseline;
+  gap: 3.4cqw;
+}
+
+.agenda-name {
+  font-size: 4.9cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ecd396;
+  text-shadow: 0 2px 8px rgba(4, 16, 36, 0.55);
+}
+
+.agenda-time {
+  font-size: 4cqw;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: rgba(236, 240, 245, 0.92);
+  text-shadow: 0 1px 6px rgba(4, 16, 36, 0.45);
+}
+
+.agenda-sub {
+  margin-top: 1.2cqw;
+  font-size: 3.6cqw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(246, 248, 252, 0.95);
+  text-shadow: 0 1px 6px rgba(4, 16, 36, 0.48);
+}
+
+.agenda-desc {
+  margin-top: 1.1cqw;
+  font-size: 3.15cqw;
+  font-weight: 400;
+  line-height: 1.62;
+  letter-spacing: 0.03em;
+  color: rgba(235, 241, 248, 0.88);
+  text-shadow: 0 1px 6px rgba(4, 16, 36, 0.5);
+}
+
+/* ==================== 第 4 页专属排版 ==================== */
+.p4-hero {
+  position: absolute;
+  top: 12.8%;
+  left: 4%;
+  right: 4%;
+  text-align: center;
+}
+
+.p4-title {
+  margin-top: 2cqw;
+  font-size: 11.4cqw;
+  letter-spacing: 0.08em;
+  line-height: 1.16;
+}
+
+.p4-title-2 {
+  margin-top: 1.2cqw;
+}
+
+.p4-poem {
+  position: absolute;
+  top: 52.8%;
+  left: 6%;
+  right: 6%;
+  text-align: center;
+  font-size: 3.9cqw;
+  font-weight: 600;
+  line-height: 1.72;
+  letter-spacing: 0.04em;
+  color: var(--brown-ink);
+  text-shadow: 0 1px 6px rgba(255, 232, 195, 0.42);
+}
+
+.p4-closing {
+  margin-top: 4.5cqw;
+  font-size: 3.8cqw;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* ==================== 逐行优雅入场动画 ==================== */
+.anim-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+}
+
+.page.is-active .anim-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==================== 底部上滑提示与页码 ==================== */
+.swipe-hint {
+  position: absolute;
+  bottom: 2.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: rgba(112, 86, 48, 0.75);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  animation: floatUp 1.8s ease-in-out infinite;
+  transition: opacity 0.35s ease;
+}
+
+.swipe-hint svg {
+  width: 24px;
+  height: 24px;
+}
+
+.swipe-hint.is-hidden {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0%, 100% {
+    transform: translate(-50%, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(-50%, -7px);
+    opacity: 0.95;
+  }
+}
+
+.page-counter {
+  position: absolute;
+  right: 4.2%;
+  bottom: 2.4%;
+  z-index: 35;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(105, 80, 44, 0.72);
+  pointer-events: none;
+}
+
+.desktop-tip {
+  display: none;
+}
+
+@media (min-width: 560px) {
+  .desktop-tip {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: rgba(232, 214, 172, 0.55);
+  }
+}
