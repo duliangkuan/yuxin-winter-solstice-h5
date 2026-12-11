@@ -106,7 +106,7 @@
 
   stage.addEventListener("touchstart", (e) => {
     if (e.target.closest("button")) return;
-    unlockAudioOnce();
+    ensurePlaying();
     onPointerDown(e.touches[0].clientY);
   }, { passive: true });
 
@@ -122,7 +122,7 @@
 
   stage.addEventListener("mousedown", (e) => {
     if (e.button !== 0 || e.target.closest("button")) return;
-    unlockAudioOnce();
+    ensurePlaying();
     onPointerDown(e.clientY);
   });
 
@@ -138,7 +138,7 @@
 
   // 鼠标滚轮翻页
   window.addEventListener("wheel", (e) => {
-    unlockAudioOnce();
+    ensurePlaying();
     if (isAnimating || wheelLockTimer) return;
     if (Math.abs(e.deltaY) < 18) return;
 
@@ -157,11 +157,11 @@
   window.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
       e.preventDefault();
-      unlockAudioOnce();
+      ensurePlaying();
       goToPage(currentIndex + 1);
     } else if (e.key === "ArrowUp" || e.key === "PageUp") {
       e.preventDefault();
-      unlockAudioOnce();
+      ensurePlaying();
       goToPage(currentIndex - 1);
     }
   });

@@ -28,6 +28,9 @@ Assert-True ($html -match "首都师范大学附属育新学校") "Cover school 
 Assert-True ($html -match 'class="music-btn is-playing"' -and $html -match 'aria-pressed="true"') "Music button defaults to active/playing state in HTML"
 Assert-True ($html -match '<audio[^>]+autoplay[^>]+loop') "Audio element has native autoplay and loop attributes"
 Assert-True (-not ($css -match "overflow-x\s*:\s*hidden")) "No overflow-x: hidden on html/body"
+Assert-True (-not ($js -match "unlockAudioOnce")) "No stale unlockAudioOnce references in app.js"
+cmd /c "node --check `"$root\app.js`" 2>&1" | Out-Null
+Assert-True ($LASTEXITCODE -eq 0) "app.js passes Node syntax check"
 
 # Check required local files
 $requiredFiles = @("index.html", "style.css", "app.js", "vercel.json", "assets\bg-main.jpg", "assets\bg-schedule.jpg", "assets\bgm.mp3")
@@ -60,15 +63,15 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261211") "Live HTML matches latest build version v=20261211"
+  Assert-True ($liveHtml -match "v=20261211b") "Live HTML matches latest build version v=20261211b"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261211",
-    "app.js?v=20261211",
+    "style.css?v=20261211b",
+    "app.js?v=20261211b",
     "assets/bg-main.jpg",
     "assets/bg-schedule.jpg",
-    "assets/bgm.mp3?v=20261211"
+    "assets/bgm.mp3?v=20261211b"
   )
   foreach ($a in $assets) {
     $acode = curl.exe --noproxy "*" -s -o NUL -w "%{http_code}" --max-time 15 "$base/$a"
@@ -77,7 +80,7 @@ if ($LiveUrl -ne "") {
 
   # Download live BGM via direct connection and verify hash matches local audible file
   $liveBgm = Join-Path $env:TEMP "h5_verify_bgm.mp3"
-  curl.exe --noproxy "*" -s -o $liveBgm --max-time 20 "$base/assets/bgm.mp3?v=20261211"
+  curl.exe --noproxy "*" -s -o $liveBgm --max-time 20 "$base/assets/bgm.mp3?v=20261211b"
   $localHash = (Get-FileHash "$root\assets\bgm.mp3" -Algorithm SHA256).Hash
   $liveHash  = (Get-FileHash $liveBgm -Algorithm SHA256).Hash
   Assert-True ($localHash -eq $liveHash) "Live bgm.mp3 SHA256 matches local verified Faye Wong chorus"
