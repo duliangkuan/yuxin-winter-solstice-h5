@@ -63,15 +63,17 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261211b") "Live HTML matches latest build version v=20261211b"
+  Assert-True ($liveHtml -match "v=20261211c") "Live HTML matches latest build version v=20261211c"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261211b",
-    "app.js?v=20261211b",
+    "style.css?v=20261211c",
+    "app.js?v=20261211c",
     "assets/bg-main.jpg",
     "assets/bg-schedule.jpg",
-    "assets/bgm.mp3?v=20261211b"
+    "assets/bgm.mp3?v=20261211b",
+    "assets/qrcode-yuxin.png",
+    "assets/invitation-qrcode-card.png"
   )
   foreach ($a in $assets) {
     $acode = curl.exe --noproxy "*" -s -o NUL -w "%{http_code}" --max-time 15 "$base/$a"
