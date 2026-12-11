@@ -231,9 +231,12 @@
   });
   bgmAudio.addEventListener("pause", () => setMusicUI(false));
 
-  // 全手势自动解锁（兼容 iOS Safari / 微信 / Android / 桌面浏览器）
+  // 全手势自动解锁（排除右上角音乐按钮自身，避免按下解锁与点击暂停冲突）
   ["touchstart", "touchend", "pointerdown", "mousedown", "click", "keydown"].forEach((evt) => {
-    document.addEventListener(evt, () => {
+    document.addEventListener(evt, (e) => {
+      if (e.target && typeof e.target.closest === "function" && e.target.closest(".music-control")) {
+        return;
+      }
       unlockAudioOnce();
     }, { passive: true, capture: true });
   });
