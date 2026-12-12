@@ -63,11 +63,11 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261212e") "Live HTML matches latest build version v=20261212e"
+  Assert-True ($liveHtml -match "v=20261212f") "Live HTML matches latest build version v=20261212f"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261212e",
+    "style.css?v=20261212f",
     "app.js?v=20261212a",
     "assets/bg-main.jpg?v=20261212a",
     "assets/bg-schedule.jpg?v=20261212a",

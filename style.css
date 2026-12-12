@@ -361,10 +361,11 @@ body {
 }
 
 .p1-title {
-  margin-top: 1.6cqw;
-  font-size: 11.4cqw;
-  letter-spacing: 0.05em;
-  line-height: 1.18;
+  margin-top: 1.8cqw;
+  font-size: 9.4cqw;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  padding-inline: 0.08em;
   white-space: nowrap;
 }
 
