@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "Art Title";
+  src: url("assets/art-title.woff2?v=20261212e") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Zen Maru Gothic SC";
   src: url("assets/zen-maru-regular.woff2?v=20261212c") format("woff2");
   font-weight: 400;
@@ -15,13 +23,14 @@
 }
 
 :root {
+  --font-art: "Art Title", "Zen Maru Gothic SC", "Kaiti SC", "STKaiti", serif;
   --font-serif: "Zen Maru Gothic SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: "Zen Maru Gothic SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-  --gold-light: #fff8e8;
-  --gold-mid: #f1d9a2;
-  --gold-deep: #d4b06a;
-  --cream: #fcfaf4;
-  --brown-ink: #5a3818;
+  --moon-white: #ffffff;
+  --frost-white: #ebf4fa;
+  --mint-mist: #dcf5eb;
+  --cream: #ffffff;
+  --pine-ink: #243e56;
 }
 
 *,
@@ -80,7 +89,7 @@ body {
     border-radius: 18px;
     box-shadow:
       0 26px 70px rgba(0, 0, 0, 0.58),
-      0 0 0 1px rgba(246, 217, 146, 0.22);
+      0 0 0 1px rgba(226, 240, 252, 0.24);
   }
 }
 
@@ -109,11 +118,11 @@ body {
   width: clamp(34px, 9.2cqw, 40px);
   height: clamp(34px, 9.2cqw, 40px);
   border-radius: 50%;
-  border: 1px solid rgba(255, 240, 200, 0.55);
-  background: rgba(11, 31, 58, 0.45);
+  border: 1px solid rgba(240, 248, 255, 0.58);
+  background: rgba(11, 31, 58, 0.42);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  color: #f9e9bc;
+  color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -121,15 +130,15 @@ body {
 }
 
 .music-btn:hover {
-  border-color: rgba(255, 242, 205, 0.85);
-  background: rgba(18, 46, 82, 0.65);
+  border-color: rgba(255, 255, 255, 0.88);
+  background: rgba(18, 46, 82, 0.62);
 }
 
 .music-btn .music-ring {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 1px solid rgba(248, 224, 158, 0.35);
+  border: 1px solid rgba(236, 246, 255, 0.4);
   opacity: 0;
   pointer-events: none;
 }
@@ -152,7 +161,7 @@ body {
   position: absolute;
   width: 66%;
   height: 1.8px;
-  background: #f9e9bc;
+  background: #ffffff;
   border-radius: 2px;
   transform: rotate(-45deg);
   transition: opacity 0.25s ease;
@@ -196,15 +205,15 @@ body {
   border-radius: 999px;
   border: none;
   padding: 0;
-  background: rgba(255, 245, 220, 0.36);
+  background: rgba(236, 246, 255, 0.36);
   cursor: pointer;
   transition: height 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
 }
 
 .page-dots .dot.is-active {
   height: 20px;
-  background: #f5d88c;
-  box-shadow: 0 0 8px rgba(245, 216, 140, 0.65);
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(226, 244, 255, 0.7);
 }
 
 /* ==================== 翻页轨道 ==================== */
@@ -296,24 +305,23 @@ body {
   color: rgba(244, 248, 255, 0.9);
 }
 
-/* ==================== 清透月光香槟金大字特效 ==================== */
+/* ==================== 清透月光冰雾艺术大字特效 ==================== */
 .gold-title {
   position: relative;
-  font-family: var(--font-serif);
-  font-weight: 700;
+  font-family: var(--font-art);
+  font-weight: 400;
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #fff8e6 32%,
-    #f3dfae 68%,
-    #e5c682 100%
+    #f5fdff 48%,
+    #d7f2ec 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter:
-    drop-shadow(0 1px 0 rgba(78, 56, 22, 0.32))
-    drop-shadow(0 4px 14px rgba(8, 24, 48, 0.38));
+    drop-shadow(0 2px 10px rgba(8, 28, 56, 0.42))
+    drop-shadow(0 0 18px rgba(215, 245, 238, 0.28));
 }
 
 /* 通用横线小标题 */
@@ -325,14 +333,14 @@ body {
   font-size: 4.8cqw;
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: #f0dfb6;
-  text-shadow: 0 1px 6px rgba(6, 20, 42, 0.45);
+  color: rgba(242, 249, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(6, 20, 42, 0.4);
 }
 
 .eyebrow-line {
   width: 9.5cqw;
   height: 1px;
-  background: linear-gradient(90deg, rgba(240, 223, 182, 0.15), rgba(240, 223, 182, 0.85), rgba(240, 223, 182, 0.15));
+  background: linear-gradient(90deg, rgba(235, 246, 255, 0.12), rgba(235, 246, 255, 0.85), rgba(235, 246, 255, 0.12));
 }
 
 /* ==================== 第 1 页专属排版 ==================== */
@@ -348,14 +356,14 @@ body {
   font-size: 4.9cqw;
   font-weight: 500;
   letter-spacing: 0.18em;
-  color: #eedbb0;
-  text-shadow: 0 1px 6px rgba(5, 18, 38, 0.45);
+  color: rgba(240, 248, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(5, 18, 38, 0.4);
 }
 
 .p1-title {
-  margin-top: 1.8cqw;
-  font-size: 9.6cqw;
-  letter-spacing: 0.04em;
+  margin-top: 1.6cqw;
+  font-size: 11.4cqw;
+  letter-spacing: 0.05em;
   line-height: 1.18;
   white-space: nowrap;
 }
@@ -366,8 +374,8 @@ body {
   font-weight: 500;
   line-height: 1.68;
   letter-spacing: 0.03em;
-  color: rgba(246, 241, 229, 0.96);
-  text-shadow: 0 1px 6px rgba(5, 20, 42, 0.52);
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 6px rgba(5, 20, 42, 0.45);
 }
 
 .p1-schedule {
@@ -382,8 +390,8 @@ body {
   font-size: 6.4cqw;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: #f8e5b0;
-  text-shadow: 0 2px 10px rgba(154, 68, 22, 0.45);
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(10, 32, 62, 0.42);
 }
 
 .p1-slots {
@@ -393,8 +401,8 @@ body {
   gap: 1.4cqw;
   font-size: 3.85cqw;
   font-weight: 500;
-  color: rgba(255, 249, 236, 0.98);
-  text-shadow: 0 1px 10px rgba(132, 52, 14, 0.58);
+  color: rgba(255, 255, 255, 0.97);
+  text-shadow: 0 1px 10px rgba(10, 32, 62, 0.46);
 }
 
 .p1-slot-row {
@@ -412,7 +420,7 @@ body {
 
 .slot-sep {
   text-align: center;
-  color: rgba(255, 242, 214, 0.62);
+  color: rgba(230, 244, 255, 0.62);
 }
 
 .slot-place {
@@ -429,9 +437,9 @@ body {
 }
 
 .p2-title {
-  margin-top: 2.6cqw;
-  font-size: 9.7cqw;
-  letter-spacing: 0.05em;
+  margin-top: 2.2cqw;
+  font-size: 12cqw;
+  letter-spacing: 0.08em;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -446,8 +454,8 @@ body {
   font-weight: 500;
   line-height: 1.95;
   letter-spacing: 0.04em;
-  color: rgba(255, 249, 236, 0.96);
-  text-shadow: 0 1px 10px rgba(168, 72, 24, 0.45);
+  color: rgba(255, 255, 255, 0.97);
+  text-shadow: 0 1px 10px rgba(12, 34, 64, 0.42);
 }
 
 .p2-sign {
@@ -459,8 +467,8 @@ body {
   font-size: 3.6cqw;
   font-weight: 600;
   letter-spacing: 0.09em;
-  color: #6b4e23;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.55);
+  color: var(--pine-ink);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.65);
 }
 
 /* ==================== 第 3 页专属排版 ==================== */
@@ -478,12 +486,12 @@ body {
 .p3-line {
   width: 11cqw;
   height: 1px;
-  background: linear-gradient(90deg, rgba(235, 208, 146, 0.1), rgba(235, 208, 146, 0.9), rgba(235, 208, 146, 0.1));
+  background: linear-gradient(90deg, rgba(232, 246, 255, 0.1), rgba(232, 246, 255, 0.88), rgba(232, 246, 255, 0.1));
 }
 
 .p3-title {
-  font-size: 6.7cqw;
-  letter-spacing: 0.12em;
+  font-size: 8.6cqw;
+  letter-spacing: 0.14em;
   line-height: 1.2;
 }
 
@@ -509,11 +517,12 @@ body {
 }
 
 .agenda-name {
-  font-size: 4.9cqw;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #ecd396;
-  text-shadow: 0 2px 8px rgba(4, 16, 36, 0.55);
+  font-family: var(--font-art);
+  font-size: 5.8cqw;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--mint-mist);
+  text-shadow: 0 2px 8px rgba(4, 16, 36, 0.48);
 }
 
 .agenda-time {
@@ -554,9 +563,9 @@ body {
 }
 
 .p4-title {
-  margin-top: 2cqw;
-  font-size: 11.4cqw;
-  letter-spacing: 0.08em;
+  margin-top: 1.8cqw;
+  font-size: 13.4cqw;
+  letter-spacing: 0.09em;
   line-height: 1.16;
 }
 
@@ -574,8 +583,8 @@ body {
   font-weight: 600;
   line-height: 1.72;
   letter-spacing: 0.04em;
-  color: var(--brown-ink);
-  text-shadow: 0 1px 6px rgba(255, 232, 195, 0.42);
+  color: var(--pine-ink);
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.55);
 }
 
 .p4-closing {
@@ -610,7 +619,7 @@ body {
   height: 34px;
   border: none;
   background: transparent;
-  color: rgba(112, 86, 48, 0.75);
+  color: rgba(36, 62, 86, 0.72);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -650,7 +659,7 @@ body {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(105, 80, 44, 0.72);
+  color: rgba(36, 62, 86, 0.72);
   pointer-events: none;
 }
 
@@ -666,7 +675,7 @@ body {
     font-family: var(--font-sans);
     font-size: 12px;
     letter-spacing: 0.12em;
-    color: rgba(232, 214, 172, 0.55);
+    color: rgba(226, 240, 252, 0.62);
   }
 }
 
@@ -683,7 +692,7 @@ body {
     padding: 14px 14px 12px;
     border-radius: 14px;
     background: rgba(11, 29, 54, 0.72);
-    border: 1px solid rgba(245, 216, 140, 0.28);
+    border: 1px solid rgba(226, 242, 255, 0.28);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
@@ -702,7 +711,7 @@ body {
     font-family: var(--font-sans);
     font-size: 12px;
     letter-spacing: 0.06em;
-    color: #f3dfb0;
+    color: #eef7ff;
   }
 
   .desktop-qr-aside a {
@@ -710,7 +719,7 @@ body {
     font-size: 11px;
     letter-spacing: 0.05em;
     color: #0b1d36;
-    background: linear-gradient(180deg, #f9e6a8 0%, #ddb257 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #dcf0f9 100%);
     text-decoration: none;
     font-weight: 600;
     padding: 5px 12px;
