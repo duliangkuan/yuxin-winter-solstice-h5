@@ -1,26 +1,26 @@
 @font-face {
-  font-family: "LXGW WenKai";
-  src: url("assets/lxgw-wenkai-regular.woff2?v=20261212b") format("woff2");
+  font-family: "Zen Maru Gothic SC";
+  src: url("assets/zen-maru-regular.woff2?v=20261212c") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "LXGW WenKai";
-  src: url("assets/lxgw-wenkai-medium.woff2?v=20261212b") format("woff2");
+  font-family: "Zen Maru Gothic SC";
+  src: url("assets/zen-maru-medium.woff2?v=20261212c") format("woff2");
   font-weight: 500 900;
   font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --font-serif: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-  --gold-light: #fff3c8;
-  --gold-mid: #e8c470;
-  --gold-deep: #bf8a30;
-  --cream: #f7f1e3;
+  --font-serif: "Zen Maru Gothic SC", "YouYuan", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Zen Maru Gothic SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --gold-light: #fff8e8;
+  --gold-mid: #f1d9a2;
+  --gold-deep: #d4b06a;
+  --cream: #fcfaf4;
   --brown-ink: #5a3818;
 }
 
@@ -282,9 +282,9 @@ body {
 .school-zh {
   font-size: 4.35cqw;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #ead6a6;
-  text-shadow: 0 1px 4px rgba(5, 18, 36, 0.45);
+  letter-spacing: 0.09em;
+  color: #ffffff;
+  text-shadow: 0 1px 6px rgba(8, 24, 48, 0.35);
 }
 
 .school-en {
@@ -293,29 +293,27 @@ body {
   font-size: 1.85cqw;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: rgba(226, 212, 178, 0.88);
+  color: rgba(244, 248, 255, 0.9);
 }
 
-/* ==================== 鎏金大字特效 ==================== */
+/* ==================== 清透月光香槟金大字特效 ==================== */
 .gold-title {
   position: relative;
   font-family: var(--font-serif);
-  font-weight: 900;
+  font-weight: 700;
   background: linear-gradient(
     180deg,
-    #fff7d6 0%,
-    #f6de94 26%,
-    #ddb052 54%,
-    #f3d586 78%,
-    #c99438 100%
+    #ffffff 0%,
+    #fff8e6 32%,
+    #f3dfae 68%,
+    #e5c682 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 0.35px rgba(255, 245, 208, 0.45);
   filter:
-    drop-shadow(0 2px 0 rgba(94, 62, 18, 0.55))
-    drop-shadow(0 5px 12px rgba(5, 16, 36, 0.48));
+    drop-shadow(0 1px 0 rgba(78, 56, 22, 0.32))
+    drop-shadow(0 4px 14px rgba(8, 24, 48, 0.38));
 }
 
 /* 通用横线小标题 */

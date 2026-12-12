@@ -33,7 +33,7 @@ cmd /c "node --check `"$root\app.js`" 2>&1" | Out-Null
 Assert-True ($LASTEXITCODE -eq 0) "app.js passes Node syntax check"
 
 # Check required local files
-$requiredFiles = @("index.html", "style.css", "app.js", "vercel.json", "assets\bg-main.jpg", "assets\bg-schedule.jpg", "assets\bgm.mp3", "assets\lxgw-wenkai-regular.woff2", "assets\lxgw-wenkai-medium.woff2")
+$requiredFiles = @("index.html", "style.css", "app.js", "vercel.json", "assets\bg-main.jpg", "assets\bg-schedule.jpg", "assets\bgm.mp3", "assets\zen-maru-regular.woff2", "assets\zen-maru-medium.woff2")
 foreach ($f in $requiredFiles) {
   $p = Join-Path $root $f
   Assert-True ((Test-Path $p) -and ((Get-Item $p).Length -gt 100)) "File exists and non-empty: $f"
@@ -63,19 +63,19 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261212b") "Live HTML matches latest build version v=20261212b"
+  Assert-True ($liveHtml -match "v=20261212c") "Live HTML matches latest build version v=20261212c"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261212b",
+    "style.css?v=20261212c",
     "app.js?v=20261212a",
     "assets/bg-main.jpg?v=20261212a",
     "assets/bg-schedule.jpg?v=20261212a",
     "assets/bgm.mp3?v=20261212a",
     "assets/qrcode-yuxin.png?v=20261212a",
     "assets/invitation-qrcode-card.png",
-    "assets/lxgw-wenkai-regular.woff2?v=20261212b",
-    "assets/lxgw-wenkai-medium.woff2?v=20261212b"
+    "assets/zen-maru-regular.woff2?v=20261212c",
+    "assets/zen-maru-medium.woff2?v=20261212c"
   )
   foreach ($a in $assets) {
     $acode = curl.exe --noproxy "*" -s -o NUL -w "%{http_code}" --max-time 15 "$base/$a"
