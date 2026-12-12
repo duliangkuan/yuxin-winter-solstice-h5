@@ -53,6 +53,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.wx-share-thumb {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
 .app-shell {
   width: 100%;
   min-height: 100dvh;

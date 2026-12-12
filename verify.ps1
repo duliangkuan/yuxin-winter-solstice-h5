@@ -20,7 +20,7 @@ $css  = Get-Content "$root\style.css" -Raw -Encoding UTF8
 $js   = Get-Content "$root\app.js" -Raw -Encoding UTF8
 
 # Check zero external HTTP(S) URLs (exclude W3C SVG namespace if any)
-$extMatches = @($html, $css, $js) | Select-String -Pattern "https?://(?!www\.w3\.org)" -AllMatches
+$extMatches = @($html, $css, $js) | Select-String -Pattern "https?://(?!www\.w3\.org|yuxin-winter-solstice-ow2yx71jjei\.qoder\.zone)" -AllMatches
 Assert-True ($null -eq $extMatches -or $extMatches.Count -eq 0) "Zero external HTTP(S) dependencies in HTML/CSS/JS"
 
 # Check required copy and default-on music config
@@ -33,7 +33,7 @@ cmd /c "node --check `"$root\app.js`" 2>&1" | Out-Null
 Assert-True ($LASTEXITCODE -eq 0) "app.js passes Node syntax check"
 
 # Check required local files
-$requiredFiles = @("index.html", "style.css", "app.js", "vercel.json", "assets\bg-main.jpg", "assets\bg-schedule.jpg", "assets\bgm.mp3", "assets\art-title.woff2", "assets\zen-maru-regular.woff2", "assets\zen-maru-medium.woff2")
+$requiredFiles = @("index.html", "style.css", "app.js", "vercel.json", "assets\bg-main.jpg", "assets\bg-schedule.jpg", "assets\bgm.mp3", "assets\share-cover.jpg", "assets\art-title.woff2", "assets\zen-maru-regular.woff2", "assets\zen-maru-medium.woff2")
 foreach ($f in $requiredFiles) {
   $p = Join-Path $root $f
   Assert-True ((Test-Path $p) -and ((Get-Item $p).Length -gt 100)) "File exists and non-empty: $f"
@@ -63,15 +63,16 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261212f") "Live HTML matches latest build version v=20261212f"
+  Assert-True ($liveHtml -match "v=20261212h") "Live HTML matches latest build version v=20261212h"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261212f",
+    "style.css?v=20261212h",
     "app.js?v=20261212a",
     "assets/bg-main.jpg?v=20261212a",
     "assets/bg-schedule.jpg?v=20261212a",
     "assets/bgm.mp3?v=20261212a",
+    "assets/share-cover.jpg?v=20261212h",
     "assets/qrcode-yuxin.png?v=20261212g",
     "assets/invitation-qrcode-card.png",
     "assets/art-title.woff2?v=20261212e",
