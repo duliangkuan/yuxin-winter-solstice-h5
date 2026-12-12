@@ -266,8 +266,9 @@ body {
 }
 
 .school-logo {
-  width: 11.8cqw;
+  width: 12.6cqw;
   height: auto;
+  aspect-ratio: 440 / 240;
   flex-shrink: 0;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
 }
