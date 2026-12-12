@@ -72,7 +72,7 @@ if ($LiveUrl -ne "") {
     "assets/bg-main.jpg?v=20261212a",
     "assets/bg-schedule.jpg?v=20261212a",
     "assets/bgm.mp3?v=20261212a",
-    "assets/qrcode-yuxin.png?v=20261212a",
+    "assets/qrcode-yuxin.png?v=20261212g",
     "assets/invitation-qrcode-card.png",
     "assets/art-title.woff2?v=20261212e",
     "assets/zen-maru-regular.woff2?v=20261212c",

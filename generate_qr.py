@@ -4,64 +4,68 @@ import numpy as np
 import qrcode
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-URL = "https://yuxin.deepinferstudio.com/"
+URL = "https://yuxin-winter-solstice-ow2yx71jjei.qoder.zone/"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "assets")
 
 PURE_QR_PATH = os.path.join(ASSETS, "qrcode-yuxin.png")
 CARD_QR_PATH = os.path.join(ASSETS, "invitation-qrcode-card.png")
 
-FONT_SERIF_BOLD = r"C:\Windows\Fonts\STZHONGS.TTF"
-FONT_SERIF_REG = r"C:\Windows\Fonts\STSONG.TTF"
-FONT_SANS = r"C:\Windows\Fonts\msyh.ttc"
+SCRATCH_FONTS = r"C:\Users\23303\.gemini\antigravity\brain\e28ca001-06a3-4535-bad4-26a4c02d1d24\scratch\fonts"
+FONT_ART = os.path.join(SCRATCH_FONTS, "MaShanZheng-Regular.ttf")
+FONT_ROUND_MED = os.path.join(SCRATCH_FONTS, "ZenMaruGothicSC-Medium.ttf")
+FONT_ROUND_REG = os.path.join(SCRATCH_FONTS, "ZenMaruGothicSC-Regular.ttf")
+FONT_FALLBACK_SANS = r"C:\Windows\Fonts\msyh.ttc"
+
+LOGO_POLYS = [
+    ("#fabf1b", [(208, 1), (232, 1), (262, 56), (220, 119), (178, 56)]),
+    ("#6eb92b", [(87, 81), (105, 81), (131, 119), (89, 167), (51, 130)]),
+    ("#6eb92b", [(178, 56), (220, 119), (175, 166), (131, 119)]),
+    ("#6eb92b", [(262, 56), (309, 119), (265, 166), (220, 119)]),
+    ("#6eb92b", [(335, 81), (353, 81), (389, 130), (351, 167), (309, 119)]),
+    ("#2ca7d1", [(51, 130), (89, 167), (40, 209), (1, 179)]),
+    ("#2ca7d1", [(389, 130), (439, 179), (400, 209), (351, 167)]),
+    ("#3389c4", [(131, 119), (175, 166), (132, 205), (89, 167)]),
+    ("#3389c4", [(220, 119), (265, 166), (220, 205), (175, 166)]),
+    ("#3389c4", [(309, 119), (351, 167), (308, 205), (265, 166)]),
+    ("#296299", [(89, 167), (132, 205), (84, 238), (40, 209)]),
+    ("#296299", [(175, 166), (220, 205), (177, 235), (132, 205)]),
+    ("#296299", [(265, 166), (308, 205), (263, 235), (220, 205)]),
+    ("#296299", [(351, 167), (400, 209), (356, 238), (308, 205)]),
+]
+
+
+def draw_logo_vector(draw, x0, y0, width):
+    """Draw the exact 1:1 440x240 school mountain emblem."""
+    scale = width / 440.0
+    for color, pts in LOGO_POLYS:
+        scaled = [(x0 + px * scale, y0 + py * scale) for px, py in pts]
+        draw.polygon(scaled, fill=color)
 
 
 def draw_school_emblem(size=160):
-    """Draw the 10-diamond colorful mountain emblem on a crisp white rounded badge."""
+    """Draw the 1:1 school mountain emblem on a crisp white rounded badge."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Rounded white badge with subtle gold border
     pad = 4
     draw.rounded_rectangle(
         [pad, pad, size - pad, size - pad],
         radius=int(size * 0.22),
-        fill=(255, 253, 248, 255),
-        outline=(226, 193, 120, 255),
+        fill=(255, 255, 255, 255),
+        outline=(214, 232, 244, 255),
         width=4,
     )
 
-    # 1+2+3+4 diamond pyramid centered
-    cx = size / 2.0
-    top_y = size * 0.21
-    dx = size * 0.105
-    dy = size * 0.125
-
-    rows = [
-        [(0, "#f7e342")],
-        [(-1, "#a8da48"), (1, "#d0e545")],
-        [(-2, "#3eb97d"), (0, "#62c769"), (2, "#46ba92")],
-        [(-3, "#4ea7e3"), (-1, "#2f82c4"), (1, "#2769ab"), (3, "#439eda")],
-    ]
-
-    for r_idx, row in enumerate(rows):
-        cy = top_y + (r_idx + 1) * dy
-        for col_offset, color in row:
-            px = cx + col_offset * dx
-            pts = [
-                (px, cy - dy * 0.92),
-                (px + dx * 0.92, cy),
-                (px, cy + dy * 0.92),
-                (px - dx * 0.92, cy),
-            ]
-            draw.polygon(pts, fill=color)
-
+    logo_w = size * 0.78
+    logo_h = logo_w * (240.0 / 440.0)
+    draw_logo_vector(draw, (size - logo_w) / 2.0, (size - logo_h) / 2.0, logo_w)
     return img
 
 
 def make_pure_qr(target_size=1024):
     qr = qrcode.QRCode(
-        version=5,
+        version=None,
         error_correction=qrcode.constants.ERROR_CORRECT_H,
         box_size=24,
         border=4,
@@ -84,33 +88,37 @@ def make_pure_qr(target_size=1024):
     return out
 
 
-def draw_gold_text(base_img, pos_center_x, y, text, font):
-    """Render metallic gold gradient text with warm 3D shadow."""
+def draw_moonlight_title_with_dot(base_img, pos_center_x, y, left_text, right_text, font):
+    """Render two calligraphy halves separated by a crisp circular center dot."""
     dummy = ImageDraw.Draw(base_img)
-    bbox = dummy.textbbox((0, 0), text, font=font)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    pad = 24
+    lb = dummy.textbbox((0, 0), left_text, font=font)
+    rb = dummy.textbbox((0, 0), right_text, font=font)
+    lw, lh = lb[2] - lb[0], lb[3] - lb[1]
+    rw, rh = rb[2] - rb[0], rb[3] - rb[1]
+    dot_gap = 64
+    dot_r = 7
+    tw = lw + dot_gap + rw
+    th = max(lh, rh)
+    pad = 28
     w, h = tw + pad * 2, th + pad * 2
 
     mask = Image.new("L", (w, h), 0)
     mdraw = ImageDraw.Draw(mask)
-    mdraw.text((pad - bbox[0], pad - bbox[1]), text, font=font, fill=255)
+    mdraw.text((pad - lb[0], pad - lb[1]), left_text, font=font, fill=255)
+    dot_cx = pad + lw + dot_gap / 2.0
+    dot_cy = pad + th * 0.52
+    mdraw.ellipse([dot_cx - dot_r, dot_cy - dot_r, dot_cx + dot_r, dot_cy + dot_r], fill=255)
+    mdraw.text((pad + lw + dot_gap - rb[0], pad - rb[1]), right_text, font=font, fill=255)
 
-    # Shadow layer
-    shadow = Image.new("RGBA", (w, h), (42, 24, 8, 0))
-    s_alpha = mask.filter(ImageFilter.GaussianBlur(4))
+    shadow = Image.new("RGBA", (w, h), (8, 28, 56, 0))
+    s_alpha = mask.filter(ImageFilter.GaussianBlur(6))
     shadow.putalpha(s_alpha)
 
-    # Vertical metallic gold gradient
-    grad = Image.new("RGBA", (w, h))
     g_arr = np.zeros((h, w, 4), dtype=np.uint8)
     stops = [
-        (0.0, (255, 248, 214)),
-        (0.32, (246, 220, 144)),
-        (0.58, (218, 170, 76)),
-        (0.82, (244, 213, 134)),
-        (1.0, (196, 142, 50)),
+        (0.0, (255, 255, 255)),
+        (0.5, (245, 253, 255)),
+        (1.0, (215, 242, 236)),
     ]
     for row in range(h):
         t = row / max(1, h - 1)
@@ -135,7 +143,6 @@ def draw_gold_text(base_img, pos_center_x, y, text, font):
 def make_poster_card(qr_img):
     W, H = 1080, 1680
     bg_src = Image.open(os.path.join(ASSETS, "bg-main.jpg")).convert("RGBA")
-    # Cover-crop to 1080x1680
     src_ratio = bg_src.width / bg_src.height
     dst_ratio = W / H
     if src_ratio > dst_ratio:
@@ -151,42 +158,27 @@ def make_poster_card(qr_img):
 
     draw = ImageDraw.Draw(card)
 
-    f_school = ImageFont.truetype(FONT_SERIF_BOLD, 36)
-    f_school_en = ImageFont.truetype(FONT_SANS, 16)
-    f_kicker = ImageFont.truetype(FONT_SERIF_REG, 44)
-    f_title = ImageFont.truetype(FONT_SERIF_BOLD, 92)
-    f_sub = ImageFont.truetype(FONT_SERIF_BOLD, 33)
-    f_tip = ImageFont.truetype(FONT_SERIF_BOLD, 34)
-    f_url = ImageFont.truetype(FONT_SANS, 22)
-    f_time = ImageFont.truetype(FONT_SERIF_BOLD, 46)
-    f_place = ImageFont.truetype(FONT_SERIF_BOLD, 30)
+    f_school = ImageFont.truetype(FONT_ROUND_MED, 38)
+    f_school_en = ImageFont.truetype(FONT_ROUND_REG, 16)
+    f_kicker = ImageFont.truetype(FONT_ROUND_MED, 44)
+    f_title = ImageFont.truetype(FONT_ART, 102)
+    f_sub = ImageFont.truetype(FONT_ROUND_MED, 33)
+    f_tip = ImageFont.truetype(FONT_ROUND_MED, 33)
+    f_url = ImageFont.truetype(FONT_FALLBACK_SANS, 20)
+    f_time = ImageFont.truetype(FONT_ROUND_MED, 48)
+    f_place = ImageFont.truetype(FONT_ROUND_MED, 31)
 
-    # Top-left school brand
-    emblem_small = draw_school_emblem(100)
-    # Draw transparent version of pyramid directly on top-left
-    cx_e, top_e, dx_e, dy_e = 98, 56, 11.5, 11.5
-    rows = [
-        [(0, "#f7e342")],
-        [(-1, "#a8da48"), (1, "#d0e545")],
-        [(-2, "#3eb97d"), (0, "#62c769"), (2, "#46ba92")],
-        [(-3, "#4ea7e3"), (-1, "#2f82c4"), (1, "#2769ab"), (3, "#439eda")],
-    ]
-    for r_idx, row in enumerate(rows):
-        cy_e = top_e + (r_idx + 1) * dy_e
-        for col_offset, color in row:
-            px = cx_e + col_offset * dx_e
-            pts = [(px, cy_e - 10.5), (px + 10.5, cy_e), (px, cy_e + 10.5), (px - 10.5, cy_e)]
-            draw.polygon(pts, fill=color)
-
-    draw.text((156, 62), "妙峰山民族学校", font=f_school, fill=(236, 215, 166, 255))
-    draw.text((158, 106), "MIAOFENGSHAN MINZU SCHOOL", font=f_school_en, fill=(222, 208, 176, 225))
+    # Top-left 1:1 school brand
+    draw_logo_vector(draw, 54, 58, 126)
+    draw.text((196, 56), "妙峰山民族学校", font=f_school, fill=(255, 255, 255, 255))
+    draw.text((198, 104), "MIAOFENGSHAN MINZU SCHOOL", font=f_school_en, fill=(240, 248, 255, 230))
 
     # Hero titles
     kicker = "登 峰 · 向 阳"
     kb = draw.textbbox((0, 0), kicker, font=f_kicker)
-    draw.text(((W - (kb[2] - kb[0])) / 2, 195), kicker, font=f_kicker, fill=(240, 222, 178, 255))
+    draw.text(((W - (kb[2] - kb[0])) / 2, 195), kicker, font=f_kicker, fill=(242, 249, 255, 245))
 
-    draw_gold_text(card, W / 2, 268, "至日登峰·一阳来复", f_title)
+    draw_moonlight_title_with_dot(card, W / 2, 266, "至日登峰", "一阳来复", f_title)
 
     sub1 = "2026·妙峰山民族学校·首都师范大学附属育新学校"
     sub2 = "城乡“手拉手”艺术交流活动"
@@ -195,19 +187,19 @@ def make_poster_card(qr_img):
         sx = (W - (sb[2] - sb[0])) / 2
         sy = 402 + idx * 52
         draw.text((sx, sy + 2), line, font=f_sub, fill=(8, 24, 48, 130))
-        draw.text((sx, sy), line, font=f_sub, fill=(248, 243, 232, 255))
+        draw.text((sx, sy), line, font=f_sub, fill=(255, 255, 255, 250))
 
-    # Translucent cream QR panel in center
-    panel_w, panel_h = 610, 700
+    # Translucent frost-white QR panel in center
+    panel_w, panel_h = 620, 706
     px0 = (W - panel_w) // 2
-    py0 = 548
+    py0 = 546
 
     shadow_panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sdraw = ImageDraw.Draw(shadow_panel)
     sdraw.rounded_rectangle(
         [px0, py0 + 14, px0 + panel_w, py0 + panel_h + 14],
         radius=36,
-        fill=(48, 24, 8, 95),
+        fill=(12, 34, 62, 90),
     )
     shadow_panel = shadow_panel.filter(ImageFilter.GaussianBlur(18))
     card.alpha_composite(shadow_panel)
@@ -217,8 +209,8 @@ def make_poster_card(qr_img):
     pdraw.rounded_rectangle(
         [px0, py0, px0 + panel_w, py0 + panel_h],
         radius=36,
-        fill=(255, 252, 245, 242),
-        outline=(226, 190, 112, 255),
+        fill=(255, 255, 255, 244),
+        outline=(214, 234, 246, 255),
         width=3,
     )
     card.alpha_composite(panel)
@@ -233,27 +225,27 @@ def make_poster_card(qr_img):
 
     tip_text = "微信 / 手机扫码查看电子邀请函"
     tb = draw.textbbox((0, 0), tip_text, font=f_tip)
-    draw.text(((W - (tb[2] - tb[0])) / 2, qy + qr_disp_size + 28), tip_text, font=f_tip, fill=(24, 48, 82, 255))
+    draw.text(((W - (tb[2] - tb[0])) / 2, qy + qr_disp_size + 28), tip_text, font=f_tip, fill=(24, 52, 82, 255))
 
-    url_text = "yuxin.deepinferstudio.com"
+    url_text = "yuxin-winter-solstice-ow2yx71jjei.qoder.zone"
     ub = draw.textbbox((0, 0), url_text, font=f_url)
-    draw.text(((W - (ub[2] - ub[0])) / 2, qy + qr_disp_size + 80), url_text, font=f_url, fill=(132, 104, 62, 230))
+    draw.text(((W - (ub[2] - ub[0])) / 2, qy + qr_disp_size + 82), url_text, font=f_url, fill=(76, 108, 138, 230))
 
-    # Bottom schedule info (deep warm bronze for crisp contrast over golden snow glow)
+    # Bottom schedule info (deep pine-ink for crisp contrast)
     t_str = "09:30 — 19:40"
     tmb = draw.textbbox((0, 0), t_str, font=f_time)
     tx = (W - (tmb[2] - tmb[0])) / 2
-    draw.text((tx, 1312 + 2), t_str, font=f_time, fill=(255, 246, 224, 175))
-    draw.text((tx, 1312), t_str, font=f_time, fill=(92, 56, 22, 255))
+    draw.text((tx, 1312 + 2), t_str, font=f_time, fill=(255, 255, 255, 190))
+    draw.text((tx, 1312), t_str, font=f_time, fill=(36, 62, 86, 255))
 
     p1 = "09:30—16:30  |  琉璃渠村"
     p2 = "16:30—19:40  |  妙峰山民族学校"
     for i, p_str in enumerate([p1, p2]):
         pb = draw.textbbox((0, 0), p_str, font=f_place)
         px_t = (W - (pb[2] - pb[0])) / 2
-        py_t = 1384 + i * 46
-        draw.text((px_t, py_t + 2), p_str, font=f_place, fill=(255, 248, 232, 180))
-        draw.text((px_t, py_t), p_str, font=f_place, fill=(92, 56, 22, 255))
+        py_t = 1384 + i * 48
+        draw.text((px_t, py_t + 2), p_str, font=f_place, fill=(255, 255, 255, 195))
+        draw.text((px_t, py_t), p_str, font=f_place, fill=(36, 62, 86, 255))
 
     card.convert("RGB").save(CARD_QR_PATH, "PNG", optimize=True)
 
