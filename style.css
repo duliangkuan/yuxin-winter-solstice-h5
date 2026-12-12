@@ -225,11 +225,11 @@ body {
 }
 
 .page-bg-main {
-  background-image: url("assets/bg-main.jpg");
+  background-image: url("assets/bg-main.jpg?v=20261212a");
 }
 
 .page-bg-schedule {
-  background-image: url("assets/bg-schedule.jpg");
+  background-image: url("assets/bg-schedule.jpg?v=20261212a");
 }
 
 .page-content {

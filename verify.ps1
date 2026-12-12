@@ -63,16 +63,16 @@ if ($LiveUrl -ne "") {
 
   $liveHtml = Get-Content $bodyFile -Raw -Encoding UTF8
   Assert-True (-not ($liveHtml -match "googleapis|gstatic")) "Live HTML has zero blocked Google Fonts links"
-  Assert-True ($liveHtml -match "v=20261211c") "Live HTML matches latest build version v=20261211c"
+  Assert-True ($liveHtml -match "v=20261212a") "Live HTML matches latest build version v=20261212a"
 
   # Direct connect check for all static assets
   $assets = @(
-    "style.css?v=20261211c",
-    "app.js?v=20261211c",
-    "assets/bg-main.jpg",
-    "assets/bg-schedule.jpg",
-    "assets/bgm.mp3?v=20261211b",
-    "assets/qrcode-yuxin.png",
+    "style.css?v=20261212a",
+    "app.js?v=20261212a",
+    "assets/bg-main.jpg?v=20261212a",
+    "assets/bg-schedule.jpg?v=20261212a",
+    "assets/bgm.mp3?v=20261212a",
+    "assets/qrcode-yuxin.png?v=20261212a",
     "assets/invitation-qrcode-card.png"
   )
   foreach ($a in $assets) {
@@ -82,7 +82,7 @@ if ($LiveUrl -ne "") {
 
   # Download live BGM via direct connection and verify hash matches local audible file
   $liveBgm = Join-Path $env:TEMP "h5_verify_bgm.mp3"
-  curl.exe --noproxy "*" -s -o $liveBgm --max-time 20 "$base/assets/bgm.mp3?v=20261211b"
+  curl.exe --noproxy "*" -s -o $liveBgm --max-time 20 "$base/assets/bgm.mp3?v=20261212a"
   $localHash = (Get-FileHash "$root\assets\bgm.mp3" -Algorithm SHA256).Hash
   $liveHash  = (Get-FileHash $liveBgm -Algorithm SHA256).Hash
   Assert-True ($localHash -eq $liveHash) "Live bgm.mp3 SHA256 matches local verified Faye Wong chorus"
